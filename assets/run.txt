@@ -1,0 +1,15 @@
+$ curl -X POST localhost:8080/api/v1/crawl ...
+    -d '{"url": "https://raft.github.io/"}'
+{"success":true,
+ "title":"Raft Consensus Algorithm",
+ "url":"https://raft.github.io/"}
+
+$ curl -X POST localhost:8080/api/v1/search ...
+    -d '{"query": "raft leader election", "pageSize": 1}'
+{"executionTimeMs":0,"totalResults":9,
+ "results":[{"url":"https://raft.github.io/",
+   "title":"Raft Consensus Algorithm", ...
+   "score":0.5612902275514308,
+   "bm25Score":11.515339525128649,
+   "pageRankScore":0.006396588486141068}],
+ ...}

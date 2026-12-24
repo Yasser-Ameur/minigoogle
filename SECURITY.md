@@ -29,6 +29,6 @@ These are documented behaviour, not vulnerabilities to report:
 
 - The optional API key (`security.apiKey` / `MINIGOGLE_API_KEY`) protects
   `POST /api/v1/crawl` and `/metrics` only when set; a blank key leaves those
-  routes open, as described in the Authentication section of `README.md`.
+  routes open, as described in the Authentication section of `API.md`.
 - Internal cluster RPC routes trust any request that reaches them; they are
   meant to sit behind a private network, not be exposed publicly.

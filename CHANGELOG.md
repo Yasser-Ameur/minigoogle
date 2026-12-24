@@ -5,6 +5,10 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README rebuilt around a composed hero, a shorter feature table and a ranking benchmark table.
+
 ## [1.1.0] - 2026-09-02
 
 ### Added

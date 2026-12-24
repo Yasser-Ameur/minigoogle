@@ -1,0 +1,4 @@
+{"name":"MiniGoogle","tagline":"A search engine you run yourself.","mark":"mark.svg",
+"themes":{"dark":{"panel":"#0b1220","glow":"#1d3a78","edge":"#2f3a4d","body":"#0d1117","text":"#e6edf3","dim":"#8b98a9","accent":"#5aa2ff"},"light":{"panel":"#e9f0fc","glow":"#b9d0fb","edge":"#d0d9e6","body":"#ffffff","text":"#17202c","dim":"#5b6878","accent":"#1d4ed8"}},
+"hero":{"height":690,"items":[{"type":"window","src":"hero-{theme}@2x.png","x":40,"y":48,"w":960,"h":625,"bar":"localhost:8080"},{"type":"terminal","src":"run.txt","x":658,"y":242,"w":584,"size":15,"bar":"bash"}]},
+"social":{"items":[{"type":"window","src":"hero-dark@2x.png","x":660,"y":90,"w":820,"bar":"localhost:8080"}]}}
