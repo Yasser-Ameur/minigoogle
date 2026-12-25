@@ -16,59 +16,67 @@ public final class ConfigurationLoader {
     private ConfigurationLoader() {}
 
     public static Configuration load(String filePath) {
+        return load(filePath, System.getenv());
+    }
+
+    static Configuration load(String filePath, Map<String, String> env) {
+        // Precedence: environment > file > defaults. The environment counts even without a file:
+        // it carries the API key.
+        Configuration envOverDefaults = merge(fromEnvironment(env), withDefaults());
         Path path = Path.of(filePath);
         if (!Files.exists(path)) {
-            logger.warn("Configuration file not found: {}, using defaults", filePath);
-            return withDefaults();
+            logger.warn("Configuration file not found: {}, using environment and defaults", filePath);
+            return envOverDefaults;
         }
         try {
             Map<String, String> fileProps = parseSimpleYaml(Files.readString(path));
             Configuration fileConfig = new Configuration(fileProps);
-            Configuration envConfig = fromEnvironmentVariables();
-            Configuration defaults = withDefaults();
-            // Precedence: environment > file > defaults
-            return merge(envConfig, merge(fileConfig, defaults));
+            return merge(fromEnvironment(env), merge(fileConfig, withDefaults()));
         } catch (IOException e) {
             logger.error("Failed to load configuration from {}: {}", filePath, e.getMessage());
-            return withDefaults();
+            return envOverDefaults;
         }
     }
 
     public static Configuration fromEnvironmentVariables() {
+        return fromEnvironment(System.getenv());
+    }
+
+    private static Configuration fromEnvironment(Map<String, String> env) {
         Map<String, String> props = new HashMap<>();
-        putIfEnv(props, "MINIGOGLE_NODE_TYPE", "node.type");
-        putIfEnv(props, "MINIGOGLE_NODE_PORT", "server.port");
-        putIfEnv(props, "MINIGOGLE_NODE_HOST", "server.host");
-        putIfEnv(props, "MINIGOGLE_NODE_ID", "cluster.nodeId");
-        putIfEnv(props, "MINIGOGLE_INDEX_DIR", "indexing.indexDir");
-        putIfEnv(props, "MINIGOGLE_CLUSTER_PEERS", "cluster.peers");
-        putIfEnv(props, "MINIGOGLE_CLUSTER_PORT", "cluster.port");
-        putIfEnv(props, "MINIGOGLE_CLUSTER_COORDINATOR_URL", "cluster.coordinatorUrl");
-        putIfEnv(props, "MINIGOGLE_REPLICATION_FACTOR", "cluster.replicationFactor");
-        putIfEnv(props, "MINIGOGLE_GOSSIP_DEAD_TIMEOUT_MS", "cluster.gossipDeadTimeoutMs");
-        putIfEnv(props, "MINIGOGLE_LOG_LEVEL", "logging.level");
-        putIfEnv(props, "MINIGOGLE_CLUSTER_SECRET", "cluster.secret");
-        putIfEnv(props, "MINIGOGLE_API_KEY", "security.apiKey");
-        putIfEnv(props, "MINIGOGLE_ADVERTISED_HOST", "cluster.advertisedHost");
-        putIfEnv(props, "MINIGOGLE_MAX_THREADS", "server.maxThreads");
-        putIfEnv(props, "MINIGOGLE_MAX_BODY_BYTES", "server.maxBodyBytes");
-        putIfEnv(props, "MINIGOGLE_REQUEST_TIMEOUT_MS", "server.requestTimeoutMs");
-        putIfEnv(props, "MINIGOGLE_SHUTDOWN_GRACE_MS", "server.shutdownGraceMs");
-        putIfEnv(props, "MINIGOGLE_RATE_LIMIT_PER_SECOND", "server.rateLimit.perSecond");
-        putIfEnv(props, "MINIGOGLE_RATE_LIMIT_BURST", "server.rateLimit.burst");
-        putIfEnv(props, "MINIGOGLE_CORS_ORIGINS", "server.cors.origins");
+        putIfEnv(env, props, "MINIGOGLE_NODE_TYPE", "node.type");
+        putIfEnv(env, props, "MINIGOGLE_NODE_PORT", "server.port");
+        putIfEnv(env, props, "MINIGOGLE_NODE_HOST", "server.host");
+        putIfEnv(env, props, "MINIGOGLE_NODE_ID", "cluster.nodeId");
+        putIfEnv(env, props, "MINIGOGLE_INDEX_DIR", "indexing.indexDir");
+        putIfEnv(env, props, "MINIGOGLE_CLUSTER_PEERS", "cluster.peers");
+        putIfEnv(env, props, "MINIGOGLE_CLUSTER_PORT", "cluster.port");
+        putIfEnv(env, props, "MINIGOGLE_CLUSTER_COORDINATOR_URL", "cluster.coordinatorUrl");
+        putIfEnv(env, props, "MINIGOGLE_REPLICATION_FACTOR", "cluster.replicationFactor");
+        putIfEnv(env, props, "MINIGOGLE_GOSSIP_DEAD_TIMEOUT_MS", "cluster.gossipDeadTimeoutMs");
+        putIfEnv(env, props, "MINIGOGLE_LOG_LEVEL", "logging.level");
+        putIfEnv(env, props, "MINIGOGLE_CLUSTER_SECRET", "cluster.secret");
+        putIfEnv(env, props, "MINIGOGLE_API_KEY", "security.apiKey");
+        putIfEnv(env, props, "MINIGOGLE_ADVERTISED_HOST", "cluster.advertisedHost");
+        putIfEnv(env, props, "MINIGOGLE_MAX_THREADS", "server.maxThreads");
+        putIfEnv(env, props, "MINIGOGLE_MAX_BODY_BYTES", "server.maxBodyBytes");
+        putIfEnv(env, props, "MINIGOGLE_REQUEST_TIMEOUT_MS", "server.requestTimeoutMs");
+        putIfEnv(env, props, "MINIGOGLE_SHUTDOWN_GRACE_MS", "server.shutdownGraceMs");
+        putIfEnv(env, props, "MINIGOGLE_RATE_LIMIT_PER_SECOND", "server.rateLimit.perSecond");
+        putIfEnv(env, props, "MINIGOGLE_RATE_LIMIT_BURST", "server.rateLimit.burst");
+        putIfEnv(env, props, "MINIGOGLE_CORS_ORIGINS", "server.cors.origins");
         // Unprefixed aliases. Container orchestrators set plain names, and
         // docker-compose already did so for CLUSTER_PEERS while only the
         // MINIGOGLE_-prefixed key was read - so the peer list was silently
         // ignored and every container started as an isolated single node.
-        putIfEnv(props, "NODE_TYPE", "node.type");
-        putIfEnv(props, "NODE_PORT", "server.port");
-        putIfEnv(props, "NODE_ID", "cluster.nodeId");
-        putIfEnv(props, "CLUSTER_PEERS", "cluster.peers");
-        putIfEnv(props, "CLUSTER_PORT", "cluster.port");
-        putIfEnv(props, "CLUSTER_SECRET", "cluster.secret");
-        putIfEnv(props, "ADVERTISED_HOST", "cluster.advertisedHost");
-        putIfEnv(props, "INDEX_DIR", "indexing.indexDir");
+        putIfEnv(env, props, "NODE_TYPE", "node.type");
+        putIfEnv(env, props, "NODE_PORT", "server.port");
+        putIfEnv(env, props, "NODE_ID", "cluster.nodeId");
+        putIfEnv(env, props, "CLUSTER_PEERS", "cluster.peers");
+        putIfEnv(env, props, "CLUSTER_PORT", "cluster.port");
+        putIfEnv(env, props, "CLUSTER_SECRET", "cluster.secret");
+        putIfEnv(env, props, "ADVERTISED_HOST", "cluster.advertisedHost");
+        putIfEnv(env, props, "INDEX_DIR", "indexing.indexDir");
         return new Configuration(props);
     }
 
@@ -101,8 +109,8 @@ public final class ConfigurationLoader {
         return new Configuration(defaults);
     }
 
-    private static void putIfEnv(Map<String, String> props, String envKey, String propKey) {
-        String val = System.getenv(envKey);
+    private static void putIfEnv(Map<String, String> env, Map<String, String> props, String envKey, String propKey) {
+        String val = env.get(envKey);
         if (val != null && !val.isBlank()) {
             props.put(propKey, val);
         }

@@ -13,6 +13,8 @@ All notable changes to this project are documented here. Format follows
 
 - jsoup 1.24.1, Jackson 2.22.4, Logback 1.5.38 and Vite 6.4.6 replace versions with
   published vulnerabilities. The bundled search page is rebuilt with the new Vite.
+- Environment variables, `MINIGOGLE_API_KEY` included, now apply when `config/application.yaml`
+  is missing. They were ignored, which left the admin routes open.
 
 ## [1.1.0] - 2026-09-02
 
