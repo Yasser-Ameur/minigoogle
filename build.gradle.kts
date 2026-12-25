@@ -14,10 +14,10 @@ repositories {
 
 dependencies {
     // HTML Parsing
-    implementation("org.jsoup:jsoup:1.17.2")
+    implementation("org.jsoup:jsoup:1.24.1")
 
     // JSON Serialization
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.16.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.22.4")
     implementation("com.google.code.gson:gson:2.10.1")
 
     // Local transformer inference for the semantic retrieval path. MIT
@@ -27,8 +27,8 @@ dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime:1.17.1")
 
     // Logging
-    implementation("org.slf4j:slf4j-api:2.0.12")
-    implementation("ch.qos.logback:logback-classic:1.4.14")
+    implementation("org.slf4j:slf4j-api:2.0.17")
+    implementation("ch.qos.logback:logback-classic:1.5.38")
 
     // Testing
     testImplementation(platform("org.junit:junit-bom:5.10.1"))

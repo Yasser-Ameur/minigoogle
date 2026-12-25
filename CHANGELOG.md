@@ -9,6 +9,11 @@ All notable changes to this project are documented here. Format follows
 
 - README rebuilt around a composed hero, a shorter feature table and a ranking benchmark table.
 
+### Security
+
+- jsoup 1.24.1, Jackson 2.22.4, Logback 1.5.38 and Vite 6.4.6 replace versions with
+  published vulnerabilities. The bundled search page is rebuilt with the new Vite.
+
 ## [1.1.0] - 2026-09-02
 
 ### Added

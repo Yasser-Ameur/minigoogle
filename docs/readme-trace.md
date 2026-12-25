@@ -206,7 +206,7 @@ minigoogle-data
 | 38 | Compose starts three `NODE_TYPE=CLUSTER` nodes on 8080/8081/8082 with per-node volumes and a shared secret | `docker-compose.yml:29-35,44-77`; R8, re-run at HEAD in R21 |
 | 39 | Stopping the leader yields a new leader on a survivor | R8 (term 2, leader minigoogle-3); re-run in R21 (term 3, leader minigoogle-2, commitIndex 1 reflecting the kv write) |
 | 40 | `k8s/` holds manifests (coordinator, search-node, crawler deployments, StatefulSet, HPA, ingress, network policy) | `ls k8s`: 12 files as listed; not exercised in this session |
-| 41 | Build from source: JDK 21, Gradle wrapper 8.7, Node 20 for the UI | `gradle/wrapper/gradle-wrapper.properties` `gradle-8.7-bin.zip`; `.github/workflows/ci.yml:19-27`; `frontend/package.json` react 18.3, vite 5.4 |
+| 41 | Build from source: JDK 21, Gradle wrapper 8.7, Node 20 for the UI | `gradle/wrapper/gradle-wrapper.properties` `gradle-8.7-bin.zip`; `.github/workflows/ci.yml:19-27`; `frontend/package.json` react 18.3, vite 6.4 |
 | 42 | `./gradlew build -x test` produces `build/libs/mini-google.jar`; without Node the checked-in `src/main/resources/demo/index.html` is served | `Dockerfile:13` runs it; `build.gradle.kts:105-106,124-133`; R8 image (built without Node) served the UI in R2-R4 |
 | 43 | CI runs `./gradlew build`, fails on a stale UI artifact, runs `./gradlew bench`, then publishes `sha` and `latest` tags to GHCR on master | `.github/workflows/ci.yml:35,38,41,65-68` |
 | 44 | Test suite: 922 test cases, 0 failures, 23 skipped, 2m 32s in the container | R9 |
